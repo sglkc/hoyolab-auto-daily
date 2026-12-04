@@ -23,12 +23,12 @@ const endpoints = {
   hsr: 'https://sg-public-api.hoyolab.com/event/luna/os/sign?act_id=e202303301540311',
   hi3: 'https://sg-public-api.hoyolab.com/event/mani/sign?act_id=e202110291205111',
   tot: 'https://sg-public-api.hoyolab.com/event/luna/os/sign?act_id=e202202281857121',
-  pp:  'https://sg-act-public-api.hoyolab.com/event/luna/hyg/os/sign?act_id=e202611201450041',
+  petit: 'https://sg-act-public-api.hoyolab.com/event/luna/hyg/os/sign?act_id=e202611201450041',
 }
 // `x-rpc-signgame` header value per game, when it differs from the game code.
 // Petit Planet's check-in page sends its internal biz name `hyg`.
 const signGames = {
-  pp: 'hyg',
+  petit: 'hyg',
 }
 
 let hasErrors = false
@@ -55,7 +55,7 @@ async function run(cookie, games) {
     log('debug', `\n----- CHECKING IN FOR ${game} -----`)
 
     if (!(game in endpoints)) {
-      log('error', `Game ${game} is invalid. Available games are: zzz, gi, hsr, hi3, tot, and pp`)
+      log('error', `Game ${game} is invalid. Available games are: zzz, gi, hsr, hi3, tot, and petit`)
       continue
     }
 
